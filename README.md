@@ -5,13 +5,15 @@
 We extend McIlwain's negative answer (November 29, 2026) to VSP's question (MathOverflow 515594, revision 1) on strict positivity of separated Pascal minors under positive real Hadamard powers. In order three, every separated minor has a unique simple zero at an exponent in (0, 1). Its determinant is negative for positive exponents below that value and positive above it. Secant slopes give the two signs, and a zero count for exponential sums gives uniqueness. The minor on rows (3, 4, 5) and columns (0, 1, 2) has its zero in (1/9, 1/5), and an exact integer certificate gives a negative determinant at r = 1/10. In every order, the Le Roy product gives strict positivity for r >= 2.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25424450](https://doi.org/10.5281/zenodo.25424450)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25424449](https://doi.org/10.5281/zenodo.25424449)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [mo515594-original-pascal-hadamard-positivity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mo515594-original-pascal-hadamard-positivity?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Sign laws for VSP's Pascal minors extending McIlwain's refutation. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mo515594-original-pascal-hadamard-positivity?version=3
+Haobo Ma, Wenlin Zhang (2026). Sign laws for VSP's Pascal minors extending McIlwain's refutation. Mathesis, version 3. https://doi.org/10.5281/zenodo.25424450
 
 ## Statement progress
 
