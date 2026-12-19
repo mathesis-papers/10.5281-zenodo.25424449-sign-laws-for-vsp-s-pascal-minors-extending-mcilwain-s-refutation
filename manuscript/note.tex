@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sign laws for VSP's Pascal minors extending McIlwain's refutation},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Pascal minors, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sign laws for VSP's Pascal minors extending McIlwain's refutation}
+\author{Haobo Ma\thanks{ChronoAI Pte Ltd, Singapore.} \and
+  Wenlin Zhang\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend McIlwain's negative answer~\cite[November 29, 2026]{mcilwain} to
+VSP's question (MathOverflow 515594, revision~1) on strict positivity of
+separated Pascal minors under positive real Hadamard powers. In order three, every separated minor has a unique simple
+zero at an exponent in \((0,1)\). Its determinant is negative for positive exponents below that
+value and positive above it. Secant slopes give the two signs, and a
+zero count for exponential sums gives uniqueness. The minor on rows
+\(3,4,5\) and columns \(0,1,2\) has its zero in \((1/9,1/5)\), and an
+exact integer certificate gives a negative determinant at \(r=1/10\).
+In every order, the Le Roy product gives strict positivity for \(r\ge2\).
+\end{abstract}
+
+\section{Separated Pascal minors}
+For \(n\ge0\) and real \(r>0\), consider the entrywise power
+\((\binom{i}{j}^{\,r})_{0\le i,j\le n}\) of the Pascal matrix, with
+\(\binom{i}{j}=0\) for \(j>i\). Take its minors with indices
+\[
+  0\le \beta_1<\cdots<\beta_k<\alpha_1<\cdots<\alpha_k\le n.
+\]
+We call such minors \emph{separated}. In revision~1 of MathOverflow
+question 515594~\cite{vsp}, VSP asked whether
+\(\det[\binom{\alpha_i}{\beta_j}^{\,r}]_{i,j=1}^k\) is strictly positive
+for all such choices. McIlwain (CydeWeys)~\cite[parts 1--3]{mcilwain}
+gives a negative witness at \(r=1/8\), a zero for the same minor in \((1/8,1)\),
+and positivity for all separated minors of order three at \(r\ge1\).
+Johnson and Walch~\cite[Theorem~4.2]{jw} proved that powers \(r\ge1\)
+preserve total positivity of order three. Fallat, Johnson, and
+Sokal~\cite[Theorem~5.2 and Example~5.3]{fjs} give a proof by counting
+zeros of the powered determinant and exhibit counterexamples for
+fractional powers below one. Fallat, Manjegani, and Saeidi Dahaki~\cite[Corollary 5.2(ii)]{fms}
+characterize the unique positive threshold in terms of a logarithmic
+determinant. Differentiating the secant-slope ratio in McIlwain's proof
+gives the small-exponent sign and bounds for the root of every separated
+Pascal minor of order three.
+
+\begin{theorem}\label{thm:threshold}
+Let \(0\le d<e<f<a<b<c\) be integers. Write \(D(r)\) for the
+determinant of \([\binom{i}{j}^{r}]\) with rows \((a,b,c)\) and columns
+\((d,e,f)\). There is a unique \(\rho\in(0,1)\) with \(D(\rho)=0\),
+and this zero is simple. One has \(D(r)<0\) for \(0<r<\rho\) and
+\(D(r)>0\) for \(r>\rho\).
+\end{theorem}
+
+\begin{proof}
+For real \(x>f-1\) set
+\[
+ P(x)=\prod_{j=d}^{e-1}\frac{x-j}{j+1},\qquad
+ Q(x)=\prod_{j=e}^{f-1}\frac{x-j}{j+1}.
+\]
+Dividing each row by its first entry gives rows
+\((1,P(x)^r,(P(x)Q(x))^r)\) for \(x=a,b,c\). For \(r>0\),
+write \(t=P(x)^r\) and define \(F_r(t)=(P(x)Q(x))^r\). Subtracting
+consecutive rows shows that the determinant of the normalized rows is
+\((t_b-t_a)(t_c-t_b)\) times the second secant slope minus the first.
+The two secants are on \([t_a,t_b]\) and \([t_b,t_c]\).
+
+Put \(A=\sum_{j=d}^{e-1}(x-j)^{-1}\) and
+\(B=\sum_{j=e}^{f-1}(x-j)^{-1}\), and let \(A_2,B_2\) be the
+corresponding sums of squares. Then \(A'=-A_2\), \(B'=-B_2\), and
+\begin{equation}\label{eq:slope}
+ F_r'(t)=Q(x)^r\frac{A+B}{A},\qquad
+ \frac{d}{dx}\log F_r'(P(x)^r)=B\bigl(r-H(x)\bigr),\qquad
+ H(x)=\frac{B_2/B-A_2/A}{A+B}.
+\end{equation}
+The ratios \(B_2/B\) and \(A_2/A\) are weighted averages of the
+reciprocals in their respective sums. Every reciprocal in \(B\) is
+larger than every reciprocal in \(A\), so \(H>0\). Since \(B_2/B\le B\),
+one has \(H<1\). On \([a,c]\), \(H\) is continuous and has a positive
+minimum. The mean value theorem on the two secant intervals now gives
+\(D(r)<0\) for sufficiently small \(r>0\) and \(D(1)>0\).
+
+For the zero count, use the normalization of Fallat, Johnson, and
+Sokal~\cite[proof of Theorem 5.2]{fjs}. Normalize the matrix at exponent \(1\)
+by positive row and column factors so its first row and column are ones.
+Write its bottom right block as \(\bigl(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\bigr)\).
+All its ordered \(2\times2\) minors are positive. In fact for any
+\(j<k\) the ratio \(\binom{x}{k}/\binom{x}{j}\) is a product of
+positive strictly increasing factors on the rows in question.
+Consequently \(1<u<\min(v,w)\), \(\max(v,w)<z\), and \(vw<uz\).
+The normalization commutes with the entrywise power, with a positive
+determinant scaling factor. The normalized determinant is
+\[
+ E(r)=(uz)^r-(vw)^r-z^r+v^r+w^r-u^r .
+\]
+In increasing order of bases, the coefficient signs are
+\(-,+,+,-,-,+\). Equal bases can only occur within a group of the
+same sign. Thus there are three sign changes.
+
+By Laguerre's rule of signs, an exponential sum with strictly increasing
+real exponents and \(s\)
+coefficient sign changes has at most \(s\) real zeros counted with
+multiplicity. For \(s=0\) the sum has constant strict sign. For \(s>0\),
+multiply by \(e^{-\mu r}\) with \(\mu\) between the exponents at the
+first sign change. Differentiation reverses the signs of exactly the
+first group, so the derivative has \(s-1\) sign changes. Rolle's theorem
+with multiplicities gives the bound by induction.
+
+In the determinant for \(E\), subtracting the first row from both other
+rows gives two rows that vanish at \(r=0\). Thus zero accounts for at
+least two of the three allowed zeros. The signs found above give a zero
+in \((0,1)\), which is therefore simple and the only positive zero.
+Continuity gives the strict signs on either side. The derivative test
+also gives \(\min_{[a,c]}H\le\rho\le\max_{[a,c]}H\) since the secant
+slopes are nonincreasing at the first bound and nondecreasing at the second.
+\end{proof}
+
+The same ratio argument gives positive minors of order two for every
+\(r>0\), and entries below the diagonal are positive in order one. These
+facts give nonvanishing for \(r>1\) through order three, as also follows
+from the theorem of Johnson and Walch~\cite[Theorem~4.2]{jw}.
+
+\section{An exact witness}
+\begin{corollary}\label{cor:witness}
+For rows \((3,4,5)\) and columns \((0,1,2)\), the unique positive zero
+lies in \((1/9,1/5)\), and \(D(1/10)<-30/10^6\).
+\end{corollary}
+
+\begin{proof}
+Here \(A=1/x\) and \(B=1/(x-1)\), so \(H(x)=1/(2x-1)\) in
+\eqref{eq:slope}. For \(3<x<5\), the function \(F_r\) is strictly concave at
+\(r=1/9\) and strictly convex at \(r=1/5\). Hence the zero lies strictly
+between these exponents. The determinant of the power of
+\[
+  \begin{pmatrix}1&3&3\\1&4&6\\1&5&10\end{pmatrix}
+\]
+expands as
+\begin{equation}\label{eq:expansion}
+  D(r)=40^r+18^r+15^r-2\cdot30^r-12^r .
+\end{equation}
+For \(q=10^6\), the following integer comparisons are strict:
+\[
+\begin{array}{r@{\,}c@{\,}l@{\qquad}r@{\,}c@{\,}l}
+40q^{10}&<&1446126^{10} & 1405115^{10}&<&30q^{10}\\
+18q^{10}&<&1335142^{10} & 1282088^{10}&<&12q^{10}\\
+15q^{10}&<&1311020^{10} &&&
+\end{array}
+\]
+Taking positive tenth roots bounds the positive terms of
+\eqref{eq:expansion} from above and the magnitudes of the negative terms
+from below. Thus
+\[
+  D(1/10)<\frac{1446126+1335142+1311020-2\cdot1405115-1282088}{10^6}
+  =-\frac{30}{10^6}<0.
+\]
+\end{proof}
+
+The zero also rules out nonvanishing over all positive noninteger exponents,
+as raised in VSP's \href{https://mathoverflow.net/questions/515594\#comment1347556_515594}{comment}.
+
+\paragraph{Verification.}
+The pinned \href{https://github.com/the-omega-institute/trureturing/blob/a57d0f0dc55c7676892db8bb4c850af334cbd317/D5/S3/Combinatorics/BinomialBases/PascalHadamardPositivityRefutation.lean}{Lean file}
+defines the original universal assertion as \texttt{claim}. Its theorem
+\texttt{result} proves the negation of \texttt{claim}, and the lemma
+\texttt{witness\_det\_negative} uses exactly the five bounds above to
+prove \(D(1/10)<0\). The script \texttt{verify.py} in the source package
+checks the expansion and the five integer comparisons giving the sharper
+bound \(D(1/10)<-30/10^6\). Theorem~\ref{thm:threshold}, the root
+interval in Corollary~\ref{cor:witness} and Proposition~\ref{prop:larger}
+are proved here in writing. Neither cited Lean file formalizes
+Proposition~\ref{prop:larger}.
+McIlwain's \texttt{OMA.solution} proves the statement
+\texttt{OMA.S\_mo\_515594.main}. Parts 1--3 and part 4 in our citations
+refer to the Lean lemmas \texttt{part1} through \texttt{part4},
+respectively.
+
+\section{Strict positivity for exponents at least two}
+\begin{proposition}\label{prop:larger}
+For real \(r\ge2\), the Pascal minor on increasing row and column index
+lists \(\alpha\) and \(\beta\) is positive whenever
+\(\beta_i\le\alpha_i\) for each \(i\). In particular, every
+separated minor is positive.
+\end{proposition}
+\begin{proof}
+Set \(h_j=(j!)^{-r}\) for \(j\ge0\) and \(h_j=0\) otherwise. Positive
+row and column scalings take \((h_{i-j})\) to \((\binom{i}{j}^r)\).
+By Kabluchko and Marynych~\cite[Propositions 6.2--6.3]{km}, the Le Roy series
+\(\sum_{j\ge0}h_j z^j\) is a locally uniformly convergent product
+\(\prod_{m\ge1}(1+\lambda_m z)\) with infinitely many \(\lambda_m>0\).
+For a fixed matrix size let \(S\) have ones on the first subdiagonal
+and zeros elsewhere. Products of \(I+\lambda_m S\) converge entrywise
+to \((h_{i-j})\) by coefficient convergence.
+
+Each bidiagonal factor has nonnegative minors. In its determinant
+expansion only the order-preserving matching can contribute, since
+a column index can stay in place or increase by one. If a single
+index moves one step without colliding and all others stay fixed,
+that minor equals \(\lambda_m>0\). In the Cauchy--Binet expansion move
+the column indices to their target row indices one step at a time,
+starting with the largest index and working down. Their strict
+ordering ensures no collisions, and the index inequality makes each target
+at least its starting index. The resulting term is a positive product
+in the first \(\sum_i(\alpha_i-\beta_i)\) factors and extends to every
+longer product by taking diagonal minors equal to one. This fixed
+positive lower bound persists in the limit.
+\end{proof}
+
+McIlwain~\cite[part 4]{mcilwain} proves positivity for sufficiently large
+\(r\) in each fixed separated minor. Proposition~\ref{prop:larger} gives the uniform
+range \(r\ge2\). The nonvanishing question for \(1<r<2\) in order four
+and above remains outside these results.
+
+\begin{thebibliography}{9}
+\bibitem{vsp} VSP, \emph{Total positivity of Hadamard powers of binomial matrix},
+MathOverflow question 515594, September 28, 2026. See
+\href{https://mathoverflow.net/posts/515594/revisions}{revision 1 in the edit history}
+and the \href{https://mathoverflow.net/questions/515594}{current question}.
+\bibitem{mcilwain} B. McIlwain (CydeWeys),
+\href{https://github.com/lefttosolve2/open-math-agents/blob/3955b96ad8578df653661527aed98d9c286ff5d5/proofs/mo-515594.lean}{Lean proof of \texttt{OMA.S\_mo\_515594.main}},
+\texttt{proofs/mo-515594.lean}, open-math-agents, pull request
+\#66963, merged November 29, 2026. Problem statement at
+\href{https://lefttosolve.com/p/mo-515594}{Left to Solve, mo-515594}.
+\bibitem{jw} C. R. Johnson and O. Walch,
+\emph{Critical exponents: Old and new}, Electron. J. Linear Algebra
+\textbf{25} (2012), 72--83.
+\href{https://doi.org/10.13001/1081-3810.1597}{doi:10.13001/1081-3810.1597}.
+\bibitem{fjs} S. Fallat, C. R. Johnson and A. D. Sokal,
+\emph{Total positivity of sums, Hadamard products and Hadamard powers:
+Results and counterexamples}, Linear Algebra Appl. \textbf{520} (2017), 242--259.
+\href{https://doi.org/10.1016/j.laa.2017.01.013}{doi:10.1016/j.laa.2017.01.013}.
+\href{https://arxiv.org/abs/1612.02210v2}{arXiv:1612.02210v2} (includes the corrigendum
+to Theorem~3.2, Linear Algebra Appl. \textbf{613} (2021), 393--396,
+\href{https://doi.org/10.1016/j.laa.2020.12.019}{doi:10.1016/j.laa.2020.12.019}).
+\bibitem{fms} S. M. Fallat, S. M. Manjegani and M. Saeidi Dahaki,
+\emph{Eternal total positivity and matrix-dependent Hadamard thresholds},
+October 28, 2026. \href{https://arxiv.org/abs/2610.38757v1}{arXiv:2610.38757v1}.
+\bibitem{km} Z. Kabluchko and A. Marynych, \emph{Real-rootedness of
+\(\sum_{k=0}^n\binom{n}{k}^{\gamma}z^k\) and
+\(\sum_{k=0}^{\infty}z^k/(k!)^{\gamma}\)}, November 29, 2026.
+\href{https://arxiv.org/abs/2611.40129v1}{arXiv:2611.40129v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

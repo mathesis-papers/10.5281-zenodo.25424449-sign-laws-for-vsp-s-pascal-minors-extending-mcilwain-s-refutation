@@ -1,0 +1,4 @@
+Rows (3, 4, 5), columns (0, 1, 2): all strictly separated.
+Determinant expansion: six signed products, five distinct radicands.
+Tenth-root bounds: five strict integer comparisons verified.
+At r = 1/10 the determinant is strictly below -30/1000000.
